@@ -50,3 +50,6 @@ modules.order
 Module.symvers
 Mkfile.old
 dkms.conf
+
+# Thu muc chua file chay va file tam khi bien dich/kiem thu
+build/
