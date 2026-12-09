@@ -10,7 +10,7 @@
 // Xóa ký tự xuống dòng ở cuối chuỗi: cả '\n' của Linux lẫn '\r\n' của Windows.
 static void cat_xuong_dong(char *s)
 {
-    size_t n = strlen(s);
+    unsigned long long n = strlen(s);
     while (n > 0 && (s[n - 1] == '\n' || s[n - 1] == '\r')) {
         s[--n] = '\0';
     }
@@ -164,24 +164,23 @@ void block_print(FILE *out, const Block *b)
         fprintf(out, "nonce     : %llu\n", b->nonce);
         fprintf(out, "hash      : %s\n", b->hash);
     } else {
-        fprintf(out, "(chua dao)\n");
+        fprintf(out, "chua dao\n");
     }
 }
 
-int block_prefix(const Block *b, char *buf, size_t cap)
+int block_prefix(const Block *b, char *buf, unsigned long long cap)
 {
     int n = snprintf(buf, cap, "%lld|%s|%s|", b->timestamp, b->prev_hash, b->data);
-    // snprintf trả về độ dài chuỗi ĐÁNG LẼ ghi được; n >= cap nghĩa là đã bị cắt bớt.
-    if (n < 0 || (size_t)n >= cap) return -1;
+    // snprintf trả về độ dài thực của chuỗi; n >= cap nghĩa là đã bị cắt bớt.
+    if (n < 0 || (unsigned long long)n >= cap) return -1;
     return n;
 }
 
-int block_input(const char *prefix, int prefix_len,
-                unsigned long long nonce, char *buf, size_t cap)
+int block_input(const char *prefix, int prefix_len, unsigned long long nonce, char *buf, unsigned long long cap)
 {
-    if ((size_t)prefix_len >= cap) return -1;
-    memcpy(buf, prefix, (size_t)prefix_len);   // chép tiền tố đã ghép sẵn, không ghép lại từ đầu
-    int m = snprintf(buf + prefix_len, cap - (size_t)prefix_len, "%llu", nonce);
-    if (m < 0 || (size_t)(prefix_len + m) >= cap) return -1;
+    if ((unsigned long long)prefix_len >= cap) return -1;
+    memcpy(buf, prefix, (unsigned long long)prefix_len);   // chép tiền tố đã ghép sẵn, không ghép lại từ đầu
+    int m = snprintf(buf + prefix_len, cap - (unsigned long long)prefix_len, "%llu", nonce);
+    if (m < 0 || (unsigned long long)(prefix_len + m) >= cap) return -1;
     return prefix_len + m;
 }
