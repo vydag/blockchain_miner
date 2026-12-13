@@ -34,12 +34,12 @@ void block_print(FILE *out, const Block *b);
 
 // Ghép tiền tố "<timestamp>|<prev_hash>|<data>|" vào buf.
 // Trả về độ dài chuỗi (không tính '\0'), hoặc -1 nếu buf không đủ chỗ.
-int block_prefix(const Block *b, char *buf, size_t cap);
+int block_prefix(const Block *b, char *buf, unsigned long long cap);
 
 // Ghép "<tiền tố><nonce>" vào buf – gọi mỗi lần thử một nonce.
 // Trả về độ dài chuỗi, hoặc -1 nếu buf không đủ chỗ.
 int block_input(const char *prefix, int prefix_len,
-                unsigned long long nonce, char *buf, size_t cap);
+                unsigned long long nonce, char *buf, unsigned long long cap);
 
 // Kích thước buf đủ dùng cho block_prefix và block_input:
 // 20 (timestamp) + 64 (prev_hash) + DATA_MAX + 20 (nonce) + 3 dấu '|' + '\0'
