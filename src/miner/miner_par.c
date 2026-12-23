@@ -166,7 +166,7 @@ int main(int argc, char **argv)
                 }
             }
         } else {
-            // ách 2: chia theo lô động
+            // cách 2: chia theo lô động
             for (;;) {
                 int da_xong;
                 #pragma omp atomic read
@@ -182,7 +182,6 @@ int main(int argc, char **argv)
                 unsigned long long cuoi = dau + tham_so;
                 if (cuoi > gioi_han) cuoi = gioi_han;
 
-                int trung = 0;
                 for (unsigned long long nonce = dau; nonce < cuoi; nonce++) {
                     int n = block_input(tien_to, lp, nonce, chuoi, sizeof chuoi);
                     pow_hash(chuoi, n, h);
@@ -197,11 +196,9 @@ int main(int argc, char **argv)
                                 found = 1;
                             }
                         }
-                        trung = 1;
                         break;
                     }
                 }
-                if (trung) break;
             }
         }
         tong_lan_thu += dem;
@@ -221,7 +218,7 @@ int main(int argc, char **argv)
     if (file_ket_qua != NULL && block_write(file_ket_qua, &b) != 0) return 1;
     double t5 = dong_ho_giay();
 
-    // Tự kiểm chứng (ngoài phần đo giờ).
+    // kiểm tra lại kết quả
     if (!pow_xac_minh(&b, D)) {
         fprintf(stderr, "LOI: ket qua khong qua buoc xac minh\n");
         return 1;

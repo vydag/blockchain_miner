@@ -1,14 +1,16 @@
 // pow.c – Cài đặt các hàm khai báo trong pow.h.
 
 #include "pow.h"
-
+#define OPENSSL_SUPPRESS_DEPRECATED   // dùng giao diện cấp thấp, tránh cảnh báo deprecated
 #include <openssl/sha.h>
 #include <string.h>
 
-void pow_hash(const char *input, int len, unsigned char out[HASH_BYTES])
+void pow_hash(const char *input, int len, unsigned char out[HASH_BYTES]) // ham bam
 {
-    //hàm băm
-    SHA256((const unsigned char *)input, (size_t)len, out);
+    SHA256_CTX ctx;
+    SHA256_Init(&ctx);
+    SHA256_Update(&ctx, input, (size_t)len);
+    SHA256_Final(out, &ctx);
 }
 
 int pow_dat_do_kho(const unsigned char h[HASH_BYTES], int D)
