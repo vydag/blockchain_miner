@@ -1,4 +1,4 @@
-# Block 2 – nối tiếp block 1
+# Block 2
 timestamp=1765098000
 prev_hash=1111111111111111111111111111111111111111111111111111111111111111
 data=Bob gui Carol 2 coin

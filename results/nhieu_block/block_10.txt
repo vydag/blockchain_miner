@@ -1,0 +1,5 @@
+# Block mẫu 1 
+# Các trường cố định; nonce và hash sẽ được ghi thêm sau khi đào.
+timestamp=1765095000
+prev_hash=0000000000000000000000000000000000000000000000000000000000000000
+data=Alice gui Bob 5 coin

@@ -21,6 +21,9 @@ $CC $CFLAGS $SRC/miner_seq.c $SRC/block.c $SRC/pow.c -o build/miner_seq $LIB
 echo "[build] miner_par (song song, OpenMP)"
 $CC $CFLAGS -fopenmp $SRC/miner_par.c $SRC/block.c $SRC/pow.c -o build/miner_par $LIB
 
+echo "[build] miner_chain (dao noi tiep nhieu block)"
+$CC $CFLAGS -fopenmp $SRC/miner_chain.c $SRC/block.c $SRC/pow.c -o build/miner_chain $LIB
+
 echo "[build] test_block"
 $CC $CFLAGS tests/test_block.c $SRC/block.c -o build/test_block
 

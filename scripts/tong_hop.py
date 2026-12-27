@@ -3,15 +3,16 @@
 #
 # Chạy từ thư mục gốc của repo:
 #   python3 scripts/tong_hop.py
-#   python3 scripts/tong_hop.py duong_dan/thuc_nghiem.csv   # nếu muốn dùng file khác
+#   python3 scripts/tong_hop.py duong_dan/file.csv            # dùng file khác
+#   python3 scripts/tong_hop.py duong_dan/file.csv thu_muc    # và ghi kết quả vào thu_muc
 #
 # Đầu vào: results/raw/thuc_nghiem.csv (do scripts/run_experiments.sh tạo)
-# Đầu ra:  results/summary/tong_hop.csv, mỗi cấu hình một dòng
-#          results/figures/speedup_hieu_suat.png
-#          results/figures/anh_huong_K_C.png
-#          results/figures/lam_thua.png
-#
-# Cần matplotlib: pip install matplotlib
+# Đầu ra (trong results/ hoặc thư mục đã chọn):
+#   summary/tong_hop.csv, mỗi cấu hình một dòng
+#   figures/speedup_hieu_suat.png
+#   figures/anh_huong_K_C.png
+#   figures/lam_thua.png
+
 
 import csv
 import os
@@ -24,8 +25,9 @@ matplotlib.use("Agg")   # chỉ vẽ ra file, không mở cửa sổ
 import matplotlib.pyplot as plt
 
 VAO = sys.argv[1] if len(sys.argv) > 1 else "results/raw/thuc_nghiem.csv"
-THU_MUC_BANG = "results/summary"
-THU_MUC_HINH = "results/figures"
+RA = sys.argv[2] if len(sys.argv) > 2 else "results"
+THU_MUC_BANG = os.path.join(RA, "summary")
+THU_MUC_HINH = os.path.join(RA, "figures")
 
 # mỗi cách chia dùng một màu cố định ở mọi biểu đồ
 MAU_XENKE = "#257de0"     # xen kẽ: xanh dương
@@ -84,7 +86,9 @@ def tong_hop(ds):
                                                         int(kv[0][4]), kv[0][3])):
         t = [x["t_tinh"] for x in v]
         t_med = st.median(t)
-        s = co_so[D] / t_med
+        # nếu file không có dòng tuần tự cùng D thì không tính được speedup
+        goc = co_so.get(D)
+        s = goc / t_med if goc else float("nan")
         thua = [x["so_lan_thu"] - (x["nonce"] + 1) for x in v]
         bang.append({
             "nhom": ng, "che_do": cd, "D": D, "so_luong": p, "tham_so": ts, "so_lan_chay": len(v),
@@ -94,7 +98,8 @@ def tong_hop(ds):
             "t_khoi_tao_median": st.median(x["t_kt"] for x in v),
             "toc_do_median": st.median(x["toc_do"] for x in v),
             "speedup": s,
-            "speedup_min": co_so[D] / max(t), "speedup_max": co_so[D] / min(t),
+            "speedup_min": goc / max(t) if goc else float("nan"),
+            "speedup_max": goc / min(t) if goc else float("nan"),
             "hieu_suat": s / p,
             "lan_thu_thua_median": st.median(thua),
         })
@@ -116,6 +121,8 @@ def ghi_bang(bang):
 def ve_speedup_hieu_suat(bang):
     # hàng trên là speedup, hàng dưới là hiệu suất, mỗi cột một giá trị D
     ds_D = sorted({d["D"] for d in bang if d["nhom"] == "B"})
+    if not ds_D:
+        return   # không có nhóm B thì bỏ qua hình này
     fig, truc = plt.subplots(2, len(ds_D), figsize=(4.2 * len(ds_D), 7.0),
                              sharex=True, squeeze=False)
     kieu = {"xenke": (MAU_XENKE, "o", "Xen kẽ (xenke)"), "lo": (MAU_LO, "s", "Lô động (lo)")}
@@ -187,6 +194,8 @@ def ve_anh_huong_K_C(bang):
 
 def ve_lam_thua(nhom):
     # số lần thử vượt quá nonce+1 ở D lớn nhất, mỗi chấm là một lần chạy
+    if not any(k[0] == "B" for k in nhom):
+        return   # không có nhóm B thì bỏ qua hình này
     D = max(k[2] for k in nhom if k[0] == "B")
     ds_p = sorted({k[3] for k in nhom if k[0] == "B" and k[2] == D and k[3] > 1})
     ts = {"xenke": "1000", "lo": "10000"}

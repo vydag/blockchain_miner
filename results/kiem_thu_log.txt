@@ -1,0 +1,27 @@
+Da kiem 1890 lan chay, 0 sai
+1. quet het mien: 315 cau hinh, sai 0
+2. dua ghi ket qua: 1800 sai 0 so nonce khac nhau theo D {1: 21, 2: 16, 3: 5}
+3. bien 64 bit
+xenke p=1: 0/1 luong quay vong ve dau
+xenke p=2: 1/2 luong quay vong ve dau
+xenke p=3: 2/3 luong quay vong ve dau
+xenke p=16: 15/16 luong quay vong ve dau
+lo C=1 dung tai k=0
+lo C=7: lo k=gh/C+0 tran cuoi, bo 1 nonce cuoi
+lo C=7 dung tai k=1
+lo C=1000: lo k=gh/C+0 tran cuoi, bo 615 nonce cuoi
+lo C=1000 dung tai k=1
+lo C=10000: lo k=gh/C+0 tran cuoi, bo 1615 nonce cuoi
+lo C=10000 dung tai k=1
+lo C=1099511627776: lo k=gh/C+0 tran cuoi, bo 1099511627775 nonce cuoi
+lo C=1099511627776 dung tai k=1
+ngay: 2026-12-27 18:12:35 +0700
+may: Linux 6.18.58.1-microsoft-standard-WSL2, 16 bo xu ly logic
+gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0
+Ubuntu clang version 21.1.8 (6ubuntu1)
+OpenSSL 3.5.5 27 Jan 2026 (Library: OpenSSL 3.5.5 27 Jan 2026)
+== ASan + UBSan ==
+Ket qua: 40 dat, 0 truot
+== ThreadSanitizer + Archer ==
+Archer detected OpenMP application with TSan, supplying OpenMP synchronization semantics
+Ket qua: 40 dat, 0 truot

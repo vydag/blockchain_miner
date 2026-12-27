@@ -1,10 +1,12 @@
 # run_experiments.sh: chạy toàn bộ thực nghiệm và ghi kết quả ra CSV.
-#
-# Chạy từ thư mục gốc của repo, sau khi đã build bằng scripts/build.sh:
-#   bash scripts/run_experiments.sh
-#
 # Muốn đổi tham số thì đặt biến môi trường, ví dụ chạy thử nhanh:
 #   REPS=2 D_LIST="4 5" THREADS_LIST="1 2" D_SWEEP=5 P_SWEEP=2 bash scripts/run_experiments.sh
+#
+# Muốn ghi ra file khác (để khỏi đè kết quả cũ) thì đặt OUT, ví dụ quét thêm K và C ở D=6, 16 luồng:
+#   OUT=results/raw/quet_K_C.csv D_LIST="6" THREADS_LIST="1" D_SWEEP=6 P_SWEEP=16 \
+#   C_LIST="1 10 100 1000 10000 100000 1000000" K_LIST="1 10 100 1000 10000 100000" \
+#   bash scripts/run_experiments.sh
+# (D_LIST và THREADS_LIST ở trên chỉ để có dòng tuần tự D=6 làm mốc cho tong_hop.py)
 #
 # Kết quả:
 #   results/raw/thuc_nghiem.csv  mỗi dòng là một lần chạy (hai cột đầu là nhóm và lần chạy)
@@ -25,10 +27,11 @@ K_LIST="${K_LIST:-10 100 1000 10000 100000}"        # chu kỳ đọc cờ của
 
 SEQ=build/miner_seq
 PAR=build/miner_par
-OUT=results/raw/thuc_nghiem.csv
+OUT="${OUT:-results/raw/thuc_nghiem.csv}"
+MOI_TRUONG="${MOI_TRUONG:-results/raw/moi_truong.txt}"
 
 [ -x "$SEQ" ] && [ -x "$PAR" ] || { echo "Chưa có build/, hãy chạy: bash scripts/build.sh" >&2; exit 1; }
-mkdir -p results/raw
+mkdir -p "$(dirname "$OUT")" "$(dirname "$MOI_TRUONG")"
 
 # ghi lại thông tin môi trường
 {
@@ -42,7 +45,7 @@ mkdir -p results/raw
     lscpu
     echo "bo_nho (free -h):"
     free -h
-} > results/raw/moi_truong.txt
+} > "$MOI_TRUONG"
 
 # dòng tiêu đề của CSV
 echo "nhom,lan_chay,$($SEQ --header)" > "$OUT"
